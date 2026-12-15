@@ -24,10 +24,10 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: minmax(185px, 34%) 1fr;
+      grid-template-columns: minmax(195px, 38%) 1fr;
     }
 
-    /* BÊN TRÁI: LỜI BÀI HÁT + NHẠC */
+    /* BÊN TRÁI: LỜI BÀI HÁT */
     .left-lyrics {
       height: 100%;
       background: #050608;
@@ -39,7 +39,7 @@
     }
 
     .song-header {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -63,7 +63,6 @@
       align-items: center;
       gap: 8px;
       margin-top: 4px;
-      flex-wrap: wrap;
     }
 
     .play-btn {
@@ -71,7 +70,7 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
@@ -109,9 +108,9 @@
     }
 
     .lyric-row {
-      font-size: clamp(10.5px, 1.42vw, 14.5px);
+      font-size: clamp(10.5px, 1.4vw, 14.5px);
       line-height: 1.52;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.78);
       padding: 3px 6px;
       border-radius: 4px;
       transition: color 0.18s ease, background 0.18s ease;
@@ -122,7 +121,7 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    /* BÊN PHẢI: 2 NGƯỜI QUE ĐẤU KIẾM GIẢI PHẪU ĐẸP + CODE CUỘN */
+    /* BÊN PHẢI: HÌNH MALENIA ASCII TO ĐẸP + CODE CUỘN */
     .right-stage {
       height: 100%;
       background: #040507;
@@ -131,15 +130,15 @@
       overflow: hidden;
     }
 
-    .duel-area {
+    .ascii-area {
       position: relative;
-      flex: 1.75;
-      min-height: 66%;
+      flex: 1.65;
+      min-height: 63%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #11192c 0%, #070a12 58%, #030407 100%);
+      background: #040507;
     }
 
-    #duelCanvas {
+    #asciiCanvas {
       width: 100%;
       height: 100%;
       display: block;
@@ -147,10 +146,10 @@
 
     .hud-tl {
       position: absolute;
-      left: 12px;
-      top: 10px;
-      font-size: 10.5px;
-      line-height: 1.4;
+      left: 10px;
+      top: 8px;
+      font-size: 10px;
+      line-height: 1.35;
       color: rgba(243, 244, 246, 0.85);
       pointer-events: none;
       font-variant-numeric: tabular-nums;
@@ -158,9 +157,9 @@
 
     .hud-tr {
       position: absolute;
-      right: 12px;
-      top: 10px;
-      font-size: 10.5px;
+      right: 10px;
+      top: 8px;
+      font-size: 10px;
       color: rgba(243, 244, 246, 0.85);
       pointer-events: none;
       font-variant-numeric: tabular-nums;
@@ -168,7 +167,7 @@
 
     .file-bar {
       height: 24px;
-      padding: 0 12px;
+      padding: 0 10px;
       background: #090b10;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -187,11 +186,11 @@
     }
 
     .code-area {
-      flex: 0.7;
-      min-height: 28%;
+      flex: 0.75;
+      min-height: 30%;
       background: #05070b;
       overflow: hidden;
-      padding: 6px 12px;
+      padding: 6px 10px;
       font-size: 10.5px;
       line-height: 1.42;
       position: relative;
@@ -240,21 +239,21 @@
       <div class="lyrics-list" id="lyricsList"></div>
     </aside>
 
-    <!-- 2 NGƯỜI QUE ĐẤU KIẾM ĐẸP & THẬT HƠN + CODE CUỘN BÊN PHẢI -->
+    <!-- HÌNH ASCII TO ĐẸP + CODE CUỘN BÊN PHẢI -->
     <main class="right-stage">
-      <section class="duel-area">
-        <canvas id="duelCanvas"></canvas>
+      <section class="ascii-area">
+        <canvas id="asciiCanvas"></canvas>
         <div class="hud-tl" id="hudTL">
-          <div>clash &nbsp;&nbsp;&nbsp;00</div>
-          <div>sparks &nbsp;&nbsp;240</div>
-          <div>stance &nbsp;&nbsp;kenjutsu</div>
+          <div>wind &nbsp;&nbsp;&nbsp;&nbsp;00</div>
+          <div>petals &nbsp;260</div>
+          <div>letters 7,320</div>
         </div>
         <div class="hud-tr" id="hudTR">t 00.00s</div>
       </section>
 
       <div class="file-bar">
-        <span class="file-name">sword_duel.py</span>
-        <span class="fps-text">running ~ 60 fps</span>
+        <span class="file-name">Cre:vanluyen.py</span>
+        <span class="fps-text">running ~ 120 fps</span>
       </div>
 
       <section class="code-area">
@@ -265,28 +264,28 @@
 
   <script>
     // =========================================================================
-    // 1. LỜI BÀI HÁT BÊN TRÁI + TRÌNH PHÁT NHẠC
+    // 1. LỜI BÀI HÁT HIỂN THỊ TĨNH BÊN TRÁI + TRÌNH PHÁT NHẠC
     // =========================================================================
-    const lyricsLines = [
+    const lyrics = [
       "Baby em đâu rồi,",
       "nhanh lên anh đang đợi.",
       "Anh solo với đời,",
       "biết bao nhiêu năm rời.",
       "Hôm nay anh đang ngầu,",
       "trông ăn chơi quá trời,",
-      "trên con xe với tầu.",
+      "trên con xe wave tàu.",
       "Chỉ là mình chờ gặp cô bé",
       "nói câu xin chào,",
       "khóa trái tim anh lại,",
       "xinh gái với đa tài.",
-      "Nhóm nhóm bên anh hoài",
+      "Nhõng nhẽo bên anh hoài",
       "còn anh có huy chương vàng",
       "bộ môn nhắn tin siêu sàm.",
       "Ngồi viết tiếp lên trang dài",
       "để duyên số ta an bài",
       "vì bên em anh lạc trong tình yêu",
       "mà không phải chơi vơi.",
-      "Ông trời xấu, em đi đâu",
+      "Ông trời giấu, em đi đâu",
       "sao mà giờ này mới tới.",
       "Vậy cớ sao em phải chần chừ mãi",
       "để dựa đầu vào vai",
@@ -294,24 +293,17 @@
       "Mặc kệ sự sợ hãi",
       "everything will be alright baby.",
       "Hoá ra em đây rồi.",
-      "Nhớ cho dễ con tim",
+      "Người chở che con tim",
       "chỉ sợ đánh mất.",
       "Bước ra từ trong,",
       "những giấc mơ rồi lại hằn vào trí nhớ.",
       "Đến bao giờ."
     ];
 
-    const lyricsList = document.getElementById("lyricsList");
-    lyricsLines.forEach((line) => {
-      const el = document.createElement("div");
-      el.className = "lyric-row";
-      el.textContent = line;
-      lyricsList.appendChild(el);
-    });
-
     const songAudio = document.getElementById("songAudio");
     const playBtn = document.getElementById("playBtn");
     const audioTimeEl = document.getElementById("audioTime");
+    const lyricsList = document.getElementById("lyricsList");
 
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) sec = 0;
@@ -343,27 +335,46 @@
     songAudio.addEventListener("play", updatePlayButton);
     songAudio.addEventListener("pause", updatePlayButton);
 
+    lyrics.forEach((text) => {
+      const el = document.createElement("div");
+      el.className = "lyric-row";
+      el.textContent = text;
+      lyricsList.appendChild(el);
+    });
+
     // =========================================================================
-    // 2. MÃ NGUỒN CUỘN BÊN DƯỚI (sword_duel.py)
+    // 2. MÃ NGUỒN CUỘN BÊN DƯỚI (Cre:vanluyen.py)
     // =========================================================================
     const pyLines = [
-      "def solve_two_bone_ik(root, target, l1, l2, bend_dir):",
-      "    dx, dy = target.x - root.x, target.y - root.y",
-      "    d = np.clip(np.hypot(dx, dy), 1e-4, l1 + l2 - 1e-3)",
-      "    cos_a = (l1*l1 + d*d - l2*l2) / (2.0 * l1 * d)",
-      "    angle = np.arctan2(dy, dx) + bend_dir * np.arccos(np.clip(cos_a, -1, 1))",
-      "    return Vec2(root.x + np.cos(angle)*l1, root.y + np.sin(angle)*l1)",
+      "def levels():",
+      "    har = mask > 0.5",
+      "    pct = np.zeros_like(u)",
+      "    pct[har] = np.argsort(np.argsort(u[har])) / (har.sum() - 1)",
+      "    level = np.where(har, 0.30 + 0.66 * pct ** 1.3, 0.0)",
+      "    want = level * (1 + 1.4 * (LUPA - LUPA_HIDE) / (LUPA_WIDE + 0.05))",
+      "    return np.clip(want, 0.02, 1.15) * (LUPA > 0.02).astype(np.float32)",
       "",
-      "def render_anatomic_duelist(ctx, rig, cape_nodes, blade_arc):",
-      "    draw_tapered_torso(ctx, rig.pelvis, rig.chest, rig.neck)",
-      "    draw_cloth_ribbon(ctx, cape_nodes, wind_vec)",
-      "    draw_katana_curved(ctx, rig.grip_front, rig.grip_back, blade_arc)",
+      "WANT = levels()",
+      "def inside(poly, x, y):",
+      "    poly = np.asarray(poly, float)",
+      "    xp, yp = poly[:, 0], poly[:, 1]",
+      "    n = len(poly)",
+      "    wn = np.zeros_like(x, dtype=np.int32)",
+      "    for i in range(n):",
+      "        j = (i + 1) % n",
+      "        c1 = (yp[i] <= y) & (yp[j] > y)",
+      "        c2 = (yp[j] <= y) & (yp[i] > y)",
+      "        dx = xp[j] - xp[i]",
+      "        dy = yp[j] - yp[i]",
+      "        hit = (x - xp[i]) * dy < dx * (y - yp[i])",
+      "        wn += np.where(c1 & hit, 1, 0) - np.where(c2 & ~hit, 1, 0)",
+      "    return wn != 0",
       "",
-      "def simulate_clash(left_blade, right_blade, dt):",
-      "    hit, pt = segment_intersection(left_blade, right_blade)",
-      "    if hit:",
-      "        spawn_ember_burst(pt, radial_vel=340.0, count=36)",
-      "    return hit, pt"
+      "def edges(lum, on):",
+      "    p = np.pad(lum, 1, mode='edge')",
+      "    gx = 0.5 * (p[1:-1, 2:] - p[1:-1, :-2])",
+      "    gy = 0.5 * (p[2:, 1:-1] - p[:-2, 1:-1])",
+      "    return np.hypot(gx, gy) * on"
     ];
 
     function colorizePy(line) {
@@ -379,18 +390,18 @@
     }
 
     const codeTrack = document.getElementById("codeTrack");
-    for (let i = 0; i < 180; i++) {
+    for (let i = 0; i < 200; i++) {
       const raw = pyLines[i % pyLines.length];
       const div = document.createElement("div");
       div.className = "code-row";
-      div.innerHTML = `<span class="line-num">${42 + i}</span><span>${colorizePy(raw)}</span>`;
+      div.innerHTML = `<span class="line-num">${62 + i}</span><span>${colorizePy(raw)}</span>`;
       codeTrack.appendChild(div);
     }
 
     // =========================================================================
-    // 3. MÔ HÌNH 2 NGƯỜI QUE ĐẤU KIẾM TỶ LỆ THẬT, KHỚP IK & ĐỘNG TÁC MƯỢT
+    // 3. HÌNH MALENIA ASCII TO, ĐẬM & CÓ CHIỀU SÂU
     // =========================================================================
-    const canvas = document.getElementById("duelCanvas");
+    const canvas = document.getElementById("asciiCanvas");
     const ctx = canvas.getContext("2d");
     const hudTL = document.getElementById("hudTL");
     const hudTR = document.getElementById("hudTR");
@@ -405,340 +416,150 @@
     window.addEventListener("resize", fitCanvas);
     fitCanvas();
 
-    // Giải động học ngược 2 khớp (vai-khuỷu-tay & hông-gối-bàn chân) giúp cử động gập duỗi như người thật
-    function solveIK(ax, ay, bx, by, len1, len2, bendDir) {
-      const dx = bx - ax;
-      const dy = by - ay;
-      const maxReach = (len1 + len2) * 0.992;
-      const minReach = Math.abs(len1 - len2) + 1;
-      const dist = Math.max(minReach, Math.min(maxReach, Math.hypot(dx, dy)));
-      const baseAngle = Math.atan2(dy, dx);
-      const cosAngle = (len1 * len1 + dist * dist - len2 * len2) / (2 * len1 * dist);
-      const offsetAngle = Math.acos(Math.max(-1, Math.min(1, cosAngle)));
-      const jointAngle = baseAngle + bendDir * offsetAngle;
-      return {
-        x: ax + Math.cos(jointAngle) * len1,
-        y: ay + Math.sin(jointAngle) * len1
-      };
-    }
+    const MW = 440;
+    const MH = 560;
+    const cells = [];
 
-    // Vẽ đoạn chi cơ thể thuôn tự nhiên (bắp to, cổ tay/cổ chân thon)
-    function drawTaperedLimb(x1, y1, x2, y2, r1, r2, fillStyle, strokeStyle, glowColor) {
-      const dx = x2 - x1;
-      const dy = y2 - y1;
-      const len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len;
-      const ny = dx / len;
+    function buildMaleniaArt() {
+      const off = document.createElement("canvas");
+      off.width = MW;
+      off.height = MH;
+      const g = off.getContext("2d");
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
-      ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
-      ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
-      ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
-      ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
-      ctx.closePath();
+      g.fillStyle = "#000000";
+      g.fillRect(0, 0, MW, MH);
 
-      ctx.fillStyle = fillStyle;
-      if (glowColor) {
-        ctx.shadowColor = glowColor;
-        ctx.shadowBlur = 12;
+      // Mũ giáp chóp cao & cánh vương miện bạc
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.moveTo(212, 34);
+      g.lineTo(234, 88);
+      g.lineTo(256, 128);
+      g.lineTo(198, 128);
+      g.closePath();
+      g.fill();
+
+      // Cánh mũ xòe hai bên
+      g.fillStyle = "#e2e8f0";
+      g.beginPath();
+      g.moveTo(214, 92);
+      g.quadraticCurveTo(166, 70, 142, 108);
+      g.quadraticCurveTo(176, 104, 206, 114);
+      g.closePath();
+      g.fill();
+
+      g.beginPath();
+      g.moveTo(242, 96);
+      g.quadraticCurveTo(294, 76, 322, 116);
+      g.quadraticCurveTo(286, 112, 250, 120);
+      g.closePath();
+      g.fill();
+
+      // Khuôn mặt & mái tóc dài bay sau
+      g.fillStyle = "#cbd5e1";
+      g.beginPath();
+      g.ellipse(222, 134, 18, 24, -0.1, 0, Math.PI * 2);
+      g.fill();
+
+      g.fillStyle = "#94a3b8";
+      g.beginPath();
+      g.moveTo(238, 116);
+      g.quadraticCurveTo(276, 152, 266, 278);
+      g.quadraticCurveTo(246, 250, 236, 160);
+      g.closePath();
+      g.fill();
+
+      // Thân giáp & vai
+      g.fillStyle = "#e2e8f0";
+      g.beginPath();
+      g.moveTo(206, 158);
+      g.lineTo(244, 162);
+      g.lineTo(264, 212);
+      g.lineTo(238, 226);
+      g.lineTo(232, 338);
+      g.lineTo(188, 338);
+      g.lineTo(198, 214);
+      g.closePath();
+      g.fill();
+
+      // Hai chân đứng trên thảm cỏ
+      g.fillStyle = "#cbd5e1";
+      g.beginPath();
+      g.moveTo(196, 336);
+      g.lineTo(216, 336);
+      g.lineTo(184, 472);
+      g.lineTo(160, 472);
+      g.closePath();
+      g.fill();
+
+      g.beginPath();
+      g.moveTo(220, 336);
+      g.lineTo(240, 336);
+      g.lineTo(264, 472);
+      g.lineTo(240, 472);
+      g.closePath();
+      g.fill();
+
+      // Áo choàng đỏ rực bay tung sang phải
+      g.fillStyle = "#ff2222";
+      g.beginPath();
+      g.moveTo(236, 166);
+      g.bezierCurveTo(315, 184, 382, 250, 424, 352);
+      g.bezierCurveTo(364, 368, 298, 308, 240, 232);
+      g.closePath();
+      g.fill();
+
+      // Lớp choàng đỏ thứ hai dày dặn hơn
+      g.fillStyle = "#dc2626";
+      g.beginPath();
+      g.moveTo(228, 202);
+      g.bezierCurveTo(302, 236, 348, 315, 366, 382);
+      g.bezierCurveTo(312, 372, 262, 312, 228, 248);
+      g.closePath();
+      g.fill();
+
+      // Thanh kiếm dài chéo xuống góc trái dưới
+      g.strokeStyle = "#f1f5f9";
+      g.lineWidth = 8;
+      g.beginPath();
+      g.moveTo(202, 242);
+      g.lineTo(68, 438);
+      g.stroke();
+
+      // Cỏ & bụi hoa dưới chân
+      g.fillStyle = "#334155";
+      g.fillRect(30, 470, 380, 58);
+
+      const data = g.getImageData(0, 0, MW, MH).data;
+      const stepX = 5;
+      const stepY = 7;
+
+      for (let y = 16; y < MH - 16; y += stepY) {
+        for (let x = 16; x < MW - 16; x += stepX) {
+          const idx = (y * MW + x) * 4;
+          const r = data[idx];
+          const gr = data[idx + 1];
+          const b = data[idx + 2];
+          const lum = (r * 0.299 + gr * 0.587 + b * 0.114) / 255;
+          const isCape = r > gr + 75 && r > 110;
+          const isGrass = y >= 470;
+
+          if (lum > 0.08 || (isGrass && Math.random() < 0.45)) {
+            cells.push({
+              x: x - MW * 0.5,
+              y: y - MH * 0.52,
+              lum,
+              isCape,
+              isGrass,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
       }
-      ctx.fill();
-
-      if (strokeStyle) {
-        ctx.lineWidth = 1.2;
-        ctx.strokeStyle = strokeStyle;
-        ctx.stroke();
-      }
-      ctx.restore();
     }
+    buildMaleniaArt();
 
-    function drawSlashRibbon(points, coreColor, glowColor) {
-      if (points.length < 3) return;
-      for (let i = 1; i < points.length; i++) {
-        const t = i / points.length;
-        const p0 = points[i - 1];
-        const p1 = points[i];
-        ctx.save();
-        ctx.globalAlpha = t * t * 0.45;
-        ctx.strokeStyle = glowColor;
-        ctx.shadowColor = glowColor;
-        ctx.shadowBlur = 14;
-        ctx.lineCap = "round";
-        ctx.lineWidth = t * 18;
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.stroke();
-
-        ctx.strokeStyle = coreColor;
-        ctx.lineWidth = t * 5;
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-
-    const sparks = [];
-    const trailLeft = [];
-    const trailRight = [];
-    let clashCount = 0;
-    let lastClashCycle = -1;
-    let cameraShake = 0;
-
-    function spawnSparks(x, y, scale, count = 34) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = (110 + Math.random() * 310) * scale;
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 80 * scale,
-          life: 0.35 + Math.random() * 0.4,
-          maxLife: 0.75,
-          size: (1.6 + Math.random() * 1.8) * scale,
-          color: Math.random() < 0.42 ? "#ffffff" : (Math.random() < 0.55 ? "#fde047" : "#fb923c")
-        });
-      }
-    }
-
-    function drawRealisticStickDuelist(cfg) {
-      const {
-        pelvisX, pelvisY, groundY, facing, u,
-        spineLean, torsoTwist,
-        frontFootOffset, backFootOffset, frontLift, backLift,
-        swordAngle, twoHanded,
-        capePhase, bodyFill, rimColor, accentColor, glowColor
-      } = cfg;
-
-      // 1. Cột sống cong tự nhiên (chậu -> ngực -> cổ -> đầu)
-      const chestLen = 46 * u;
-      const lowerBackX = pelvisX + Math.sin(spineLean * 0.75) * 28 * u * facing;
-      const lowerBackY = pelvisY - Math.cos(spineLean * 0.75) * 28 * u;
-
-      const shoulderCenterX = lowerBackX + Math.sin(spineLean * 1.15) * chestLen * facing;
-      const shoulderCenterY = lowerBackY - Math.cos(spineLean * 1.15) * chestLen;
-
-      const neckX = shoulderCenterX + Math.sin(spineLean * 0.9) * 12 * u * facing;
-      const neckY = shoulderCenterY - Math.cos(spineLean * 0.9) * 12 * u;
-
-      // Đầu nghiêng nhẹ hướng mắt về đối thủ
-      const headTilt = spineLean * 0.35;
-      const headX = neckX + Math.sin(headTilt) * 14 * u * facing;
-      const headY = neckY - Math.cos(headTilt) * 14 * u;
-      const headRx = 14.5 * u;
-      const headRy = 17.5 * u;
-
-      // Vai trước và vai sau tạo chiều sâu 3D khi xoay người chém kiếm
-      const frontShoulderX = shoulderCenterX + facing * (7 + torsoTwist * 6) * u;
-      const frontShoulderY = shoulderCenterY + 3 * u;
-      const backShoulderX = shoulderCenterX - facing * (8 + torsoTwist * 5) * u;
-      const backShoulderY = shoulderCenterY + 2 * u;
-
-      // Hông trước & hông sau
-      const frontHipX = pelvisX + facing * 6 * u;
-      const frontHipY = pelvisY + 2 * u;
-      const backHipX = pelvisX - facing * 6 * u;
-      const backHipY = pelvisY + 1 * u;
-
-      // 2. Dải khăn choàng / vạt áo bay mềm theo chuyển động
-      ctx.save();
-      const capeGrad = ctx.createLinearGradient(
-        neckX, neckY,
-        neckX - facing * 115 * u, neckY + 45 * u
-      );
-      capeGrad.addColorStop(0, accentColor);
-      capeGrad.addColorStop(1, "rgba(15, 23, 42, 0.05)");
-      ctx.fillStyle = capeGrad;
-      ctx.beginPath();
-      ctx.moveTo(neckX - facing * 4 * u, neckY + 2 * u);
-      ctx.bezierCurveTo(
-        neckX - facing * 46 * u, neckY - (14 - Math.sin(capePhase) * 14) * u,
-        neckX - facing * 88 * u, neckY + (8 + Math.cos(capePhase) * 18) * u,
-        neckX - facing * 122 * u, neckY + (26 + Math.sin(capePhase + 1.2) * 20) * u
-      );
-      ctx.bezierCurveTo(
-        neckX - facing * 84 * u, neckY + (38 + Math.cos(capePhase) * 14) * u,
-        neckX - facing * 42 * u, neckY + (22 - Math.sin(capePhase) * 10) * u,
-        shoulderCenterX - facing * 6 * u, shoulderCenterY + 14 * u
-      );
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      // 3. Chân sau (vẽ trước để nằm lớp dưới)
-      const thighLen = 50 * u;
-      const shinLen = 50 * u;
-
-      const bAnkleX = pelvisX - facing * backFootOffset * u;
-      const bAnkleY = groundY - (7 + backLift) * u;
-      const bKnee = solveIK(backHipX, backHipY, bAnkleX, bAnkleY, thighLen, shinLen, facing);
-
-      const backLimbColor = "rgba(148, 163, 184, 0.58)";
-      drawTaperedLimb(backHipX, backHipY, bKnee.x, bKnee.y, 7.2 * u, 5.2 * u, backLimbColor, null, null);
-      drawTaperedLimb(bKnee.x, bKnee.y, bAnkleX, bAnkleY, 5.0 * u, 3.4 * u, backLimbColor, null, null);
-      // Bàn chân sau
-      drawTaperedLimb(
-        bAnkleX - facing * 3 * u, bAnkleY + 2 * u,
-        bAnkleX + facing * 15 * u, bAnkleY + 4 * u,
-        3.6 * u, 2.2 * u, backLimbColor, null, null
-      );
-
-      // 4. Thân hình chữ V thuôn gọn tự nhiên
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(backShoulderX - facing * 3 * u, backShoulderY - 2 * u);
-      ctx.lineTo(frontShoulderX + facing * 4 * u, frontShoulderY - 2 * u);
-      ctx.lineTo(frontHipX + facing * 2 * u, frontHipY + 4 * u);
-      ctx.lineTo(backHipX - facing * 2 * u, backHipY + 4 * u);
-      ctx.closePath();
-      ctx.fillStyle = bodyFill;
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 14;
-      ctx.fill();
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = rimColor;
-      ctx.stroke();
-      ctx.restore();
-
-      // Cổ
-      drawTaperedLimb(shoulderCenterX, shoulderCenterY, neckX, neckY, 4.6 * u, 4.0 * u, bodyFill, rimColor, null);
-
-      // 5. Chân trước (tư thế tấn thấp vững chắc)
-      const fAnkleX = pelvisX + facing * frontFootOffset * u;
-      const fAnkleY = groundY - (7 + frontLift) * u;
-      const fKnee = solveIK(frontHipX, frontHipY, fAnkleX, fAnkleY, thighLen, shinLen, facing);
-
-      drawTaperedLimb(frontHipX, frontHipY, fKnee.x, fKnee.y, 7.8 * u, 5.5 * u, bodyFill, rimColor, glowColor);
-      drawTaperedLimb(fKnee.x, fKnee.y, fAnkleX, fAnkleY, 5.3 * u, 3.6 * u, bodyFill, rimColor, glowColor);
-      // Bàn chân trước tiếp đất
-      drawTaperedLimb(
-        fAnkleX - facing * 3 * u, fAnkleY + 2 * u,
-        fAnkleX + facing * 17 * u, fAnkleY + 4 * u,
-        3.8 * u, 2.3 * u, bodyFill, rimColor, null
-      );
-
-      // 6. Tay cầm kiếm (tính vị trí chuôi kiếm và dùng IK gập khuỷu tay tự nhiên)
-      const upperArmLen = 36 * u;
-      const foreArmLen = 35 * u;
-
-      const reachDist = 46 * u;
-      const handFrontX = frontShoulderX + Math.cos(swordAngle * 0.62) * reachDist * facing;
-      const handFrontY = frontShoulderY + 4 * u + Math.sin(swordAngle * 0.62) * reachDist;
-
-      const dirX = Math.cos(swordAngle) * facing;
-      const dirY = Math.sin(swordAngle);
-
-      // Tay sau có thể nắm cùng chuôi kiếm (thế hai tay kiếm Nhật) hoặc vung giữ thăng bằng
-      let handBackX, handBackY;
-      if (twoHanded) {
-        handBackX = handFrontX - dirX * 14 * u;
-        handBackY = handFrontY - dirY * 14 * u;
-      } else {
-        handBackX = backShoulderX - facing * 34 * u;
-        handBackY = backShoulderY + 24 * u - Math.sin(swordAngle) * 14 * u;
-      }
-
-      const backElbow = solveIK(backShoulderX, backShoulderY, handBackX, handBackY, upperArmLen, foreArmLen, -facing);
-      drawTaperedLimb(backShoulderX, backShoulderY, backElbow.x, backElbow.y, 5.4 * u, 4.2 * u, backLimbColor, null, null);
-      drawTaperedLimb(backElbow.x, backElbow.y, handBackX, handBackY, 4.1 * u, 3.1 * u, backLimbColor, null, null);
-
-      // 7. Thanh kiếm Katana cong nhẹ, có chuôi, chắn kiếm và sống kiếm sắc nét
-      const hiltBackX = handFrontX - dirX * 22 * u;
-      const hiltBackY = handFrontY - dirY * 22 * u;
-      const guardX = handFrontX + dirX * 6 * u;
-      const guardY = handFrontY + dirY * 6 * u;
-
-      const bladeLen = 138 * u;
-      const tipX = guardX + dirX * bladeLen;
-      const tipY = guardY + dirY * bladeLen;
-      const perpX = -dirY;
-      const perpY = dirX;
-      const curveOffset = 6.5 * u * facing;
-
-      const midBladeX = (guardX + tipX) * 0.5 + perpX * curveOffset;
-      const midBladeY = (guardY + tipY) * 0.5 + perpY * curveOffset;
-
-      // Chuôi kiếm
-      drawTaperedLimb(hiltBackX, hiltBackY, guardX, guardY, 3.2 * u, 3.2 * u, "#1e293b", accentColor, null);
-
-      // Chắn kiếm (Tsuba)
-      drawTaperedLimb(
-        guardX - perpX * 11 * u, guardY - perpY * 11 * u,
-        guardX + perpX * 11 * u, guardY + perpY * 11 * u,
-        2.6 * u, 2.6 * u, "#f8fafc", accentColor, glowColor
-      );
-
-      // Lưỡi kiếm phát sáng
-      ctx.save();
-      ctx.strokeStyle = accentColor;
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 18 * u;
-      ctx.lineWidth = 5.4 * u;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(guardX, guardY);
-      ctx.quadraticCurveTo(midBladeX, midBladeY, tipX, tipY);
-      ctx.stroke();
-
-      // Lõi thép trắng sắc bén bên trong lưỡi kiếm
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2.1 * u;
-      ctx.beginPath();
-      ctx.moveTo(guardX, guardY);
-      ctx.quadraticCurveTo(midBladeX, midBladeY, tipX, tipY);
-      ctx.stroke();
-      ctx.restore();
-
-      // 8. Tay trước đè lên chuôi kiếm để cầm nắm chân thực
-      const frontElbow = solveIK(frontShoulderX, frontShoulderY, handFrontX, handFrontY, upperArmLen, foreArmLen, -facing);
-      drawTaperedLimb(frontShoulderX, frontShoulderY, frontElbow.x, frontElbow.y, 5.8 * u, 4.4 * u, bodyFill, rimColor, glowColor);
-      drawTaperedLimb(frontElbow.x, frontElbow.y, handFrontX, handFrontY, 4.3 * u, 3.3 * u, bodyFill, rimColor, glowColor);
-
-      // 9. Đầu người que bầu dục tự nhiên + dải băng trán bay nhẹ
-      ctx.save();
-      ctx.translate(headX, headY);
-      ctx.rotate(headTilt * facing);
-      ctx.fillStyle = bodyFill;
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 16;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, headRx, headRy, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 1.3;
-      ctx.strokeStyle = rimColor;
-      ctx.stroke();
-
-      // Dải băng trán mảnh tạo điểm nhấn nghệ thuật
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 3.2 * u;
-      ctx.beginPath();
-      ctx.moveTo(-headRx * 0.92, -headRy * 0.25);
-      ctx.lineTo(headRx * 0.92, -headRy * 0.18);
-      ctx.stroke();
-      ctx.restore();
-
-      // Đuôi băng trán bay theo gió
-      ctx.save();
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 2.8 * u;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(headX - facing * headRx * 0.85, headY - headRy * 0.22);
-      ctx.quadraticCurveTo(
-        headX - facing * 34 * u, headY - (10 + Math.sin(capePhase * 1.3) * 8) * u,
-        headX - facing * 56 * u, headY + (4 + Math.cos(capePhase * 1.3) * 10) * u
-      );
-      ctx.stroke();
-      ctx.restore();
-
-      return { tipX, tipY, guardX, guardY };
-    }
-
+    const glyphRamp = "@#%8&WM*+=-:.";
     let prevNow = performance.now();
     let elapsed = 0;
     let codePos = 0;
@@ -751,12 +572,23 @@
         elapsed = songAudio.currentTime;
       } else {
         elapsed += dt;
+        if (elapsed >= 50.8) elapsed = 0;
       }
 
       const dur = isFinite(songAudio.duration) && songAudio.duration > 0 ? songAudio.duration : 50.8;
       audioTimeEl.textContent = `${formatTime(elapsed)} / ${formatTime(dur)}`;
 
       codePos += dt * 36;
+
+      hudTR.textContent = `t ${elapsed.toFixed(2)}s`;
+      const wind = Math.abs(Math.sin(elapsed * 0.9) * 18).toFixed(0).padStart(2, "0");
+      const petals = Math.round(255 + Math.sin(elapsed * 1.4) * 35);
+      const letters = (7320 + Math.floor(elapsed * 14)).toLocaleString("en-US");
+      hudTL.innerHTML =
+        `<div>wind &nbsp;&nbsp;&nbsp;&nbsp;${wind}</div>` +
+        `<div>petals &nbsp;${petals}</div>` +
+        `<div>letters ${letters}</div>`;
+
       const maxScroll = Math.max(1, codeTrack.scrollHeight - 110);
       codeTrack.style.transform = `translateY(${-(codePos % maxScroll)}px)`;
 
@@ -764,203 +596,61 @@
       const ch = canvas.clientHeight;
       ctx.clearRect(0, 0, cw, ch);
 
-      const u = Math.min(cw / 470, ch / 320) * 1.15;
+      const scale = Math.min(cw / 370, ch / 465) * 1.16;
+      const cx = cw * 0.52;
+      const cy = ch * 0.53;
+      const fontPx = Math.max(8, Math.min(12, Math.round(9.2 * scale)));
 
-      // Rung nhẹ màn hình khi 2 thanh kiếm va chạm mạnh
-      cameraShake = Math.max(0, cameraShake - dt * 28);
-      const shakeX = cameraShake > 0 ? (Math.random() - 0.5) * cameraShake * u : 0;
-      const shakeY = cameraShake > 0 ? (Math.random() - 0.5) * cameraShake * u : 0;
+      ctx.font = `${fontPx}px 'JetBrains Mono', monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
-      ctx.save();
-      ctx.translate(shakeX, shakeY);
-
-      const centerX = cw * 0.5;
-      const groundY = ch * 0.82;
-
-      // Ánh trăng nền & sương mờ tạo chiều sâu không gian
-      const moonGrad = ctx.createRadialGradient(
-        centerX, groundY - 175 * u, 6 * u,
-        centerX, groundY - 175 * u, 135 * u
-      );
-      moonGrad.addColorStop(0, "rgba(226, 232, 240, 0.20)");
-      moonGrad.addColorStop(0.55, "rgba(148, 163, 184, 0.06)");
-      moonGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
-      ctx.fillStyle = moonGrad;
-      ctx.beginPath();
-      ctx.arc(centerX, groundY - 175 * u, 135 * u, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Mặt sàn võ đường phản chiếu ánh sáng
-      const floorGrad = ctx.createLinearGradient(centerX - 250 * u, groundY, centerX + 250 * u, groundY);
-      floorGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
-      floorGrad.addColorStop(0.22, "rgba(56, 189, 248, 0.55)");
-      floorGrad.addColorStop(0.5, "rgba(248, 250, 252, 0.90)");
-      floorGrad.addColorStop(0.78, "rgba(244, 63, 94, 0.55)");
-      floorGrad.addColorStop(1, "rgba(244, 63, 94, 0)");
-      ctx.strokeStyle = floorGrad;
-      ctx.lineWidth = 2.2 * u;
-      ctx.beginPath();
-      ctx.moveTo(centerX - 250 * u, groundY);
-      ctx.lineTo(centerX + 250 * u, groundY);
-      ctx.stroke();
-
-      // Chu kỳ đấu kiếm 2 hiệp liên hoàn:
-      // Hiệp 0: Đấu sĩ trái chém bổ từ trên xuống, đấu sĩ phải đỡ gạt lên
-      // Hiệp 1: Đấu sĩ phải phản công chém ngang, đấu sĩ trái lùi chân thủ thế
-      const tempo = 1.38;
-      const rawPhase = elapsed * tempo;
-      const cycle = Math.floor(rawPhase);
-      const p = rawPhase % 1;
-      const bout = cycle % 2;
-
-      // Đường cong lao tới mượt (tăng tốc khi chém, hãm lực khi chạm kiếm)
-      const lunge = Math.sin(p * Math.PI);
-      const crouch = lunge * 11 * u;
-
-      const leftPelvisX = centerX - (128 - lunge * 46) * u;
-      const rightPelvisX = centerX + (128 - lunge * 46) * u;
-
-      // Khi lao tới, chân trước bước dài tạo thế tấn thấp tự nhiên
-      const leftFrontFoot = 38 + lunge * 20;
-      const leftBackFoot = 36 + lunge * 10;
-      const rightFrontFoot = 38 + lunge * 20;
-      const rightBackFoot = 36 + lunge * 10;
-
-      const leftPelvisY = groundY - 95 * u + crouch;
-      const rightPelvisY = groundY - 95 * u + crouch;
-
-      // Góc kiếm 2 bên phối hợp ăn ý theo từng hiệp
-      let leftSwordAngle, rightSwordAngle, leftLean, rightLean;
-      if (bout === 0) {
-        leftSwordAngle = -1.25 + Math.sin(p * Math.PI) * 1.15;
-        rightSwordAngle = -0.35 - Math.sin(p * Math.PI) * 0.55;
-        leftLean = 0.22 + lunge * 0.22;
-        rightLean = 0.14 + lunge * 0.10;
-      } else {
-        leftSwordAngle = -0.40 - Math.sin(p * Math.PI) * 0.50;
-        rightSwordAngle = -1.25 + Math.sin(p * Math.PI) * 1.15;
-        leftLean = 0.14 + lunge * 0.10;
-        rightLean = 0.22 + lunge * 0.22;
-      }
-
-      // Bóng đổ mềm dưới chân mỗi đấu sĩ
-      ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
-      ctx.beginPath();
-      ctx.ellipse(leftPelvisX, groundY + 2 * u, 52 * u, 6 * u, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(rightPelvisX, groundY + 2 * u, 52 * u, 6 * u, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Vệt chém kiếm mượt mà
-      drawSlashRibbon(trailLeft, "#e0f2fe", "#38bdf8");
-      drawSlashRibbon(trailRight, "#ffe4e6", "#f43f5e");
-
-      const leftFighter = drawRealisticStickDuelist({
-        pelvisX: leftPelvisX,
-        pelvisY: leftPelvisY,
-        groundY,
-        facing: 1,
-        u,
-        spineLean: leftLean,
-        torsoTwist: lunge * 0.6,
-        frontFootOffset: leftFrontFoot,
-        backFootOffset: leftBackFoot,
-        frontLift: 0,
-        backLift: lunge * 4,
-        swordAngle: leftSwordAngle,
-        twoHanded: bout === 0,
-        capePhase: elapsed * 6.5,
-        bodyFill: "#0f172a",
-        rimColor: "#bae6fd",
-        accentColor: "#38bdf8",
-        glowColor: "#0284c7"
-      });
-
-      const rightFighter = drawRealisticStickDuelist({
-        pelvisX: rightPelvisX,
-        pelvisY: rightPelvisY,
-        groundY,
-        facing: -1,
-        u,
-        spineLean: rightLean,
-        torsoTwist: lunge * 0.6,
-        frontFootOffset: rightFrontFoot,
-        backFootOffset: rightBackFoot,
-        frontLift: 0,
-        backLift: lunge * 4,
-        swordAngle: rightSwordAngle,
-        twoHanded: bout === 1,
-        capePhase: elapsed * 6.5 + 1.4,
-        bodyFill: "#180c12",
-        rimColor: "#fecdd3",
-        accentColor: "#fb7185",
-        glowColor: "#e11d48"
-      });
-
-      trailLeft.push({ x: leftFighter.tipX, y: leftFighter.tipY });
-      trailRight.push({ x: rightFighter.tipX, y: rightFighter.tipY });
-      if (trailLeft.length > 14) trailLeft.shift();
-      if (trailRight.length > 14) trailRight.shift();
-
-      // Khoảnh khắc 2 thanh kiếm giao nhau ở đỉnh nhịp lao tới -> tóe lửa & chớp sáng
-      if (p > 0.45 && p < 0.56 && cycle !== lastClashCycle) {
-        lastClashCycle = cycle;
-        clashCount++;
-        cameraShake = 4.5;
-
-        const midX = (leftFighter.tipX + rightFighter.tipX) * 0.5;
-        const midY = (leftFighter.tipY + rightFighter.tipY) * 0.5;
-        spawnSparks(midX, midY, u, 36);
-
-        // Chớp sáng giao kiếm
-        ctx.save();
-        const flashGrad = ctx.createRadialGradient(midX, midY, 1, midX, midY, 64 * u);
-        flashGrad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
-        flashGrad.addColorStop(0.35, "rgba(253, 224, 71, 0.65)");
-        flashGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
-        ctx.fillStyle = flashGrad;
+      // Sao băng rơi nhẹ trên nền
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.35)";
+      ctx.lineWidth = 1;
+      for (let s = 0; s < 10; s++) {
+        const sx = cx + (((s * 67 + elapsed * 42) % 380) - 190) * scale;
+        const sy = cy + (((s * 43 + elapsed * 28) % 210) - 210) * scale;
         ctx.beginPath();
-        ctx.arc(midX, midY, 64 * u, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Tia lửa bắn ra theo trọng lực
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.life -= dt;
-        if (sp.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        sp.vy += 480 * u * dt;
-        sp.x += sp.vx * dt;
-        sp.y += sp.vy * dt;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
-        ctx.strokeStyle = sp.color;
-        ctx.shadowColor = sp.color;
-        ctx.shadowBlur = 10 * u;
-        ctx.lineWidth = sp.size;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(sp.x, sp.y);
-        ctx.lineTo(sp.x - sp.vx * 0.028, sp.y - sp.vy * 0.028);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - 12 * scale, sy - 8 * scale);
         ctx.stroke();
-        ctx.restore();
       }
 
-      ctx.restore();
+      for (let i = 0; i < cells.length; i++) {
+        const c = cells[i];
+        let dx = 0;
+        let dy = 0;
 
-      hudTR.textContent = `t ${elapsed.toFixed(2)}s`;
-      hudTL.innerHTML =
-        `<div>clash &nbsp;&nbsp;&nbsp;${String(clashCount).padStart(2, "0")}</div>` +
-và y        `<div>sparks &nbsp;&nbsp;${240 + sparks.length}</div>` +
-        `<div>stance &nbsp;&nbsp;kenjutsu</div>`;
+        if (c.isCape) {
+          const wave = Math.sin(elapsed * 2.8 + c.x * 0.03 + c.y * 0.02);
+          const sway = Math.max(0.15, (c.x + 15) / 180);
+          dx = wave * 10 * sway;
+          dy = Math.cos(elapsed * 2.2 + c.x * 0.025) * 3.5 * sway;
+        } else if (!c.isGrass) {
+          dx = Math.sin(elapsed * 1.7 + c.y * 0.02) * 1.3;
+        }
+
+        const px = cx + (c.x + dx) * scale;
+        const py = cy + (c.y + dy) * scale;
+
+        const pulse = Math.sin(elapsed * 6.5 + c.phase) * 0.14;
+        const v = Math.max(0.1, Math.min(1, c.lum + pulse));
+        const gIdx = Math.min(
+          glyphRamp.length - 1,
+          Math.max(0, Math.floor((1 - v) * (glyphRamp.length - 1)))
+        );
+
+        if (c.isCape) {
+          ctx.fillStyle = v > 0.52 ? "#ff2e2e" : "#b91c1c";
+        } else if (c.isGrass) {
+          ctx.fillStyle = i % 4 === 0 ? "#64748b" : "#334155";
+        } else {
+          ctx.fillStyle = v > 0.68 ? "#ffffff" : v > 0.38 ? "#cbd5e1" : "#64748b";
+        }
+
+        ctx.fillText(glyphRamp[gIdx], px, py);
+      }
 
       requestAnimationFrame(loop);
     }
@@ -968,4 +658,4 @@ và y        `<div>sparks &nbsp;&nbsp;${240 + sparks.length}</div>` +
     requestAnimationFrame(loop);
   </script>
 </body>
-  </html>
+</html>
