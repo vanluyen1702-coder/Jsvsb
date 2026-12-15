@@ -122,7 +122,7 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    /* BÊN PHẢI: 2 NGƯỜI QUE ĐẤU KIẾM TO ĐẸP + CODE CUỘN */
+    /* BÊN PHẢI: 2 NGƯỜI QUE ĐẤU KIẾM GIẢI PHẪU ĐẸP + CODE CUỘN */
     .right-stage {
       height: 100%;
       background: #040507;
@@ -136,7 +136,7 @@
       flex: 1.75;
       min-height: 66%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 62%, #0c1220 0%, #040507 78%);
+      background: radial-gradient(circle at 50% 42%, #11192c 0%, #070a12 58%, #030407 100%);
     }
 
     #duelCanvas {
@@ -240,14 +240,14 @@
       <div class="lyrics-list" id="lyricsList"></div>
     </aside>
 
-    <!-- 2 NGƯỜI QUE ĐẤU KIẾM TO ĐẸP + CODE CUỘN BÊN PHẢI -->
+    <!-- 2 NGƯỜI QUE ĐẤU KIẾM ĐẸP & THẬT HƠN + CODE CUỘN BÊN PHẢI -->
     <main class="right-stage">
       <section class="duel-area">
         <canvas id="duelCanvas"></canvas>
         <div class="hud-tl" id="hudTL">
           <div>clash &nbsp;&nbsp;&nbsp;00</div>
           <div>sparks &nbsp;&nbsp;240</div>
-          <div>combo &nbsp;&nbsp;&nbsp;x12</div>
+          <div>stance &nbsp;&nbsp;kenjutsu</div>
         </div>
         <div class="hud-tr" id="hudTR">t 00.00s</div>
       </section>
@@ -274,19 +274,19 @@
       "biết bao nhiêu năm rời.",
       "Hôm nay anh đang ngầu,",
       "trông ăn chơi quá trời,",
-      "trên con xe wave tàu.",
+      "trên con xe với tầu.",
       "Chỉ là mình chờ gặp cô bé",
       "nói câu xin chào,",
       "khóa trái tim anh lại,",
       "xinh gái với đa tài.",
-      "Nhõng nhẽo bên anh hoài",
+      "Nhóm nhóm bên anh hoài",
       "còn anh có huy chương vàng",
       "bộ môn nhắn tin siêu sàm.",
       "Ngồi viết tiếp lên trang dài",
       "để duyên số ta an bài",
       "vì bên em anh lạc trong tình yêu",
       "mà không phải chơi vơi.",
-      "Ông trời giấu, em đi đâu",
+      "Ông trời xấu, em đi đâu",
       "sao mà giờ này mới tới.",
       "Vậy cớ sao em phải chần chừ mãi",
       "để dựa đầu vào vai",
@@ -294,7 +294,7 @@
       "Mặc kệ sự sợ hãi",
       "everything will be alright baby.",
       "Hoá ra em đây rồi.",
-      "Người chở che con tim",
+      "Nhớ cho dễ con tim",
       "chỉ sợ đánh mất.",
       "Bước ra từ trong,",
       "những giấc mơ rồi lại hằn vào trí nhớ.",
@@ -344,30 +344,26 @@
     songAudio.addEventListener("pause", updatePlayButton);
 
     // =========================================================================
-    // 2. MÃ NGUỒN CUỘN BÊN DƯỚI (Cre:vanluyen.py)
+    // 2. MÃ NGUỒN CUỘN BÊN DƯỚI (sword_duel.py)
     // =========================================================================
     const pyLines = [
-      "def update_duel(t, dt):",
-      "    phase = (t * 1.45) % 4.0",
-      "    lunge = np.sin(phase * np.pi * 0.5)",
-      "    clash = abs(np.sin(phase * np.pi)) > 0.92",
-      "    if clash:",
-      "        emit_sparks(contact_x, contact_y, count=28)",
-      "    return lunge, clash",
+      "def solve_two_bone_ik(root, target, l1, l2, bend_dir):",
+      "    dx, dy = target.x - root.x, target.y - root.y",
+      "    d = np.clip(np.hypot(dx, dy), 1e-4, l1 + l2 - 1e-3)",
+      "    cos_a = (l1*l1 + d*d - l2*l2) / (2.0 * l1 * d)",
+      "    angle = np.arctan2(dy, dx) + bend_dir * np.arccos(np.clip(cos_a, -1, 1))",
+      "    return Vec2(root.x + np.cos(angle)*l1, root.y + np.sin(angle)*l1)",
       "",
-      "def draw_fighter(ctx, x, y, facing, stance, color):",
-      "    head = (x, y - 145)",
-      "    torso = (x - facing * 12, y - 55)",
-      "    sword_tip = calc_blade_arc(torso, facing, stance)",
-      "    render_glow_limb(ctx, head, torso, color, width=8)",
-      "    render_katana_slash(ctx, sword_tip, color)",
+      "def render_anatomic_duelist(ctx, rig, cape_nodes, blade_arc):",
+      "    draw_tapered_torso(ctx, rig.pelvis, rig.chest, rig.neck)",
+      "    draw_cloth_ribbon(ctx, cape_nodes, wind_vec)",
+      "    draw_katana_curved(ctx, rig.grip_front, rig.grip_back, blade_arc)",
       "",
-      "def emit_sparks(cx, cy, count):",
-      "    angles = np.random.uniform(0, TAU, count)",
-      "    speeds = np.random.uniform(140, 420, count)",
-      "    vx = np.cos(angles) * speeds",
-      "    vy = np.sin(angles) * speeds - 90",
-      "    return vx, vy"
+      "def simulate_clash(left_blade, right_blade, dt):",
+      "    hit, pt = segment_intersection(left_blade, right_blade)",
+      "    if hit:",
+      "        spawn_ember_burst(pt, radial_vel=340.0, count=36)",
+      "    return hit, pt"
     ];
 
     function colorizePy(line) {
@@ -392,7 +388,7 @@
     }
 
     // =========================================================================
-    // 3. MÔ HÌNH 2 NGƯỜI QUE ĐẤU KIẾM TO, ĐẸP MẮT & CHUYỂN ĐỘNG MƯỢT
+    // 3. MÔ HÌNH 2 NGƯỜI QUE ĐẤU KIẾM TỶ LỆ THẬT, KHỚP IK & ĐỘNG TÁC MƯỢT
     // =========================================================================
     const canvas = document.getElementById("duelCanvas");
     const ctx = canvas.getContext("2d");
@@ -409,53 +405,75 @@
     window.addEventListener("resize", fitCanvas);
     fitCanvas();
 
-    const sparks = [];
-    const trailLeft = [];
-    const trailRight = [];
-    let clashCount = 0;
-    let lastClashCycle = -1;
-
-    function spawnSparks(x, y, scale, count = 24) {
-      for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = (90 + Math.random() * 260) * scale;
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 60 * scale,
-          life: 0.35 + Math.random() * 0.35,
-          maxLife: 0.7,
-          color: Math.random() < 0.45 ? "#ffffff" : (Math.random() < 0.5 ? "#fde047" : "#fb7185")
-        });
-      }
+    // Giải động học ngược 2 khớp (vai-khuỷu-tay & hông-gối-bàn chân) giúp cử động gập duỗi như người thật
+    function solveIK(ax, ay, bx, by, len1, len2, bendDir) {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const maxReach = (len1 + len2) * 0.992;
+      const minReach = Math.abs(len1 - len2) + 1;
+      const dist = Math.max(minReach, Math.min(maxReach, Math.hypot(dx, dy)));
+      const baseAngle = Math.atan2(dy, dx);
+      const cosAngle = (len1 * len1 + dist * dist - len2 * len2) / (2 * len1 * dist);
+      const offsetAngle = Math.acos(Math.max(-1, Math.min(1, cosAngle)));
+      const jointAngle = baseAngle + bendDir * offsetAngle;
+      return {
+        x: ax + Math.cos(jointAngle) * len1,
+        y: ay + Math.sin(jointAngle) * len1
+      };
     }
 
-    function drawSegment(x1, y1, x2, y2, width, color, glow) {
+    // Vẽ đoạn chi cơ thể thuôn tự nhiên (bắp to, cổ tay/cổ chân thon)
+    function drawTaperedLimb(x1, y1, x2, y2, r1, r2, fillStyle, strokeStyle, glowColor) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+
       ctx.save();
-      ctx.lineCap = "round";
-      ctx.strokeStyle = color;
-      ctx.shadowColor = glow;
-      ctx.shadowBlur = width * 2.2;
-      ctx.lineWidth = width;
       ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
+      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+      ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+      ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+      ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+      ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+      ctx.closePath();
+
+      ctx.fillStyle = fillStyle;
+      if (glowColor) {
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 12;
+      }
+      ctx.fill();
+
+      if (strokeStyle) {
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = strokeStyle;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
-    function drawSlashTrail(points, color) {
-      if (points.length < 2) return;
+    function drawSlashRibbon(points, coreColor, glowColor) {
+      if (points.length < 3) return;
       for (let i = 1; i < points.length; i++) {
+        const t = i / points.length;
         const p0 = points[i - 1];
         const p1 = points[i];
-        const alpha = (i / points.length) * 0.42;
         ctx.save();
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = t * t * 0.45;
+        ctx.strokeStyle = glowColor;
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 14;
         ctx.lineCap = "round";
-        ctx.lineWidth = (i / points.length) * 14;
+        ctx.lineWidth = t * 18;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = coreColor;
+        ctx.lineWidth = t * 5;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.lineTo(p1.x, p1.y);
@@ -464,113 +482,261 @@
       }
     }
 
-    function drawStickFighter(opts) {
+    const sparks = [];
+    const trailLeft = [];
+    const trailRight = [];
+    let clashCount = 0;
+    let lastClashCycle = -1;
+    let cameraShake = 0;
+
+    function spawnSparks(x, y, scale, count = 34) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (110 + Math.random() * 310) * scale;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 80 * scale,
+          life: 0.35 + Math.random() * 0.4,
+          maxLife: 0.75,
+          size: (1.6 + Math.random() * 1.8) * scale,
+          color: Math.random() < 0.42 ? "#ffffff" : (Math.random() < 0.55 ? "#fde047" : "#fb923c")
+        });
+      }
+    }
+
+    function drawRealisticStickDuelist(cfg) {
       const {
-        hipX, hipY, facing, scale,
-        torsoLean, stride,
-        swordAngle, offArmAngle,
-        scarfWave, mainColor, glowColor, bladeColor
-      } = opts;
+        pelvisX, pelvisY, groundY, facing, u,
+        spineLean, torsoTwist,
+        frontFootOffset, backFootOffset, frontLift, backLift,
+        swordAngle, twoHanded,
+        capePhase, bodyFill, rimColor, accentColor, glowColor
+      } = cfg;
 
-      const u = scale;
-      const limbW = Math.max(4.5, 7.2 * u);
+      // 1. Cột sống cong tự nhiên (chậu -> ngực -> cổ -> đầu)
+      const chestLen = 46 * u;
+      const lowerBackX = pelvisX + Math.sin(spineLean * 0.75) * 28 * u * facing;
+      const lowerBackY = pelvisY - Math.cos(spineLean * 0.75) * 28 * u;
 
-      // Thân trên
-      const shX = hipX + Math.sin(torsoLean) * 76 * u * facing;
-      const shY = hipY - Math.cos(torsoLean) * 76 * u;
+      const shoulderCenterX = lowerBackX + Math.sin(spineLean * 1.15) * chestLen * facing;
+      const shoulderCenterY = lowerBackY - Math.cos(spineLean * 1.15) * chestLen;
 
-      // Đầu
-      const headX = shX + Math.sin(torsoLean * 0.8) * 28 * u * facing;
-      const headY = shY - 28 * u;
-      const headR = 19 * u;
+      const neckX = shoulderCenterX + Math.sin(spineLean * 0.9) * 12 * u * facing;
+      const neckY = shoulderCenterY - Math.cos(spineLean * 0.9) * 12 * u;
 
-      // Khăn choàng bay phía sau tạo dáng ngầu
+      // Đầu nghiêng nhẹ hướng mắt về đối thủ
+      const headTilt = spineLean * 0.35;
+      const headX = neckX + Math.sin(headTilt) * 14 * u * facing;
+      const headY = neckY - Math.cos(headTilt) * 14 * u;
+      const headRx = 14.5 * u;
+      const headRy = 17.5 * u;
+
+      // Vai trước và vai sau tạo chiều sâu 3D khi xoay người chém kiếm
+      const frontShoulderX = shoulderCenterX + facing * (7 + torsoTwist * 6) * u;
+      const frontShoulderY = shoulderCenterY + 3 * u;
+      const backShoulderX = shoulderCenterX - facing * (8 + torsoTwist * 5) * u;
+      const backShoulderY = shoulderCenterY + 2 * u;
+
+      // Hông trước & hông sau
+      const frontHipX = pelvisX + facing * 6 * u;
+      const frontHipY = pelvisY + 2 * u;
+      const backHipX = pelvisX - facing * 6 * u;
+      const backHipY = pelvisY + 1 * u;
+
+      // 2. Dải khăn choàng / vạt áo bay mềm theo chuyển động
       ctx.save();
-      ctx.strokeStyle = mainColor;
+      const capeGrad = ctx.createLinearGradient(
+        neckX, neckY,
+        neckX - facing * 115 * u, neckY + 45 * u
+      );
+      capeGrad.addColorStop(0, accentColor);
+      capeGrad.addColorStop(1, "rgba(15, 23, 42, 0.05)");
+      ctx.fillStyle = capeGrad;
+      ctx.beginPath();
+      ctx.moveTo(neckX - facing * 4 * u, neckY + 2 * u);
+      ctx.bezierCurveTo(
+        neckX - facing * 46 * u, neckY - (14 - Math.sin(capePhase) * 14) * u,
+        neckX - facing * 88 * u, neckY + (8 + Math.cos(capePhase) * 18) * u,
+        neckX - facing * 122 * u, neckY + (26 + Math.sin(capePhase + 1.2) * 20) * u
+      );
+      ctx.bezierCurveTo(
+        neckX - facing * 84 * u, neckY + (38 + Math.cos(capePhase) * 14) * u,
+        neckX - facing * 42 * u, neckY + (22 - Math.sin(capePhase) * 10) * u,
+        shoulderCenterX - facing * 6 * u, shoulderCenterY + 14 * u
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Chân sau (vẽ trước để nằm lớp dưới)
+      const thighLen = 50 * u;
+      const shinLen = 50 * u;
+
+      const bAnkleX = pelvisX - facing * backFootOffset * u;
+      const bAnkleY = groundY - (7 + backLift) * u;
+      const bKnee = solveIK(backHipX, backHipY, bAnkleX, bAnkleY, thighLen, shinLen, facing);
+
+      const backLimbColor = "rgba(148, 163, 184, 0.58)";
+      drawTaperedLimb(backHipX, backHipY, bKnee.x, bKnee.y, 7.2 * u, 5.2 * u, backLimbColor, null, null);
+      drawTaperedLimb(bKnee.x, bKnee.y, bAnkleX, bAnkleY, 5.0 * u, 3.4 * u, backLimbColor, null, null);
+      // Bàn chân sau
+      drawTaperedLimb(
+        bAnkleX - facing * 3 * u, bAnkleY + 2 * u,
+        bAnkleX + facing * 15 * u, bAnkleY + 4 * u,
+        3.6 * u, 2.2 * u, backLimbColor, null, null
+      );
+
+      // 4. Thân hình chữ V thuôn gọn tự nhiên
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(backShoulderX - facing * 3 * u, backShoulderY - 2 * u);
+      ctx.lineTo(frontShoulderX + facing * 4 * u, frontShoulderY - 2 * u);
+      ctx.lineTo(frontHipX + facing * 2 * u, frontHipY + 4 * u);
+      ctx.lineTo(backHipX - facing * 2 * u, backHipY + 4 * u);
+      ctx.closePath();
+      ctx.fillStyle = bodyFill;
       ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 14 * u;
-      ctx.lineWidth = 6.5 * u;
+      ctx.shadowBlur = 14;
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = rimColor;
+      ctx.stroke();
+      ctx.restore();
+
+      // Cổ
+      drawTaperedLimb(shoulderCenterX, shoulderCenterY, neckX, neckY, 4.6 * u, 4.0 * u, bodyFill, rimColor, null);
+
+      // 5. Chân trước (tư thế tấn thấp vững chắc)
+      const fAnkleX = pelvisX + facing * frontFootOffset * u;
+      const fAnkleY = groundY - (7 + frontLift) * u;
+      const fKnee = solveIK(frontHipX, frontHipY, fAnkleX, fAnkleY, thighLen, shinLen, facing);
+
+      drawTaperedLimb(frontHipX, frontHipY, fKnee.x, fKnee.y, 7.8 * u, 5.5 * u, bodyFill, rimColor, glowColor);
+      drawTaperedLimb(fKnee.x, fKnee.y, fAnkleX, fAnkleY, 5.3 * u, 3.6 * u, bodyFill, rimColor, glowColor);
+      // Bàn chân trước tiếp đất
+      drawTaperedLimb(
+        fAnkleX - facing * 3 * u, fAnkleY + 2 * u,
+        fAnkleX + facing * 17 * u, fAnkleY + 4 * u,
+        3.8 * u, 2.3 * u, bodyFill, rimColor, null
+      );
+
+      // 6. Tay cầm kiếm (tính vị trí chuôi kiếm và dùng IK gập khuỷu tay tự nhiên)
+      const upperArmLen = 36 * u;
+      const foreArmLen = 35 * u;
+
+      const reachDist = 46 * u;
+      const handFrontX = frontShoulderX + Math.cos(swordAngle * 0.62) * reachDist * facing;
+      const handFrontY = frontShoulderY + 4 * u + Math.sin(swordAngle * 0.62) * reachDist;
+
+      const dirX = Math.cos(swordAngle) * facing;
+      const dirY = Math.sin(swordAngle);
+
+      // Tay sau có thể nắm cùng chuôi kiếm (thế hai tay kiếm Nhật) hoặc vung giữ thăng bằng
+      let handBackX, handBackY;
+      if (twoHanded) {
+        handBackX = handFrontX - dirX * 14 * u;
+        handBackY = handFrontY - dirY * 14 * u;
+      } else {
+        handBackX = backShoulderX - facing * 34 * u;
+        handBackY = backShoulderY + 24 * u - Math.sin(swordAngle) * 14 * u;
+      }
+
+      const backElbow = solveIK(backShoulderX, backShoulderY, handBackX, handBackY, upperArmLen, foreArmLen, -facing);
+      drawTaperedLimb(backShoulderX, backShoulderY, backElbow.x, backElbow.y, 5.4 * u, 4.2 * u, backLimbColor, null, null);
+      drawTaperedLimb(backElbow.x, backElbow.y, handBackX, handBackY, 4.1 * u, 3.1 * u, backLimbColor, null, null);
+
+      // 7. Thanh kiếm Katana cong nhẹ, có chuôi, chắn kiếm và sống kiếm sắc nét
+      const hiltBackX = handFrontX - dirX * 22 * u;
+      const hiltBackY = handFrontY - dirY * 22 * u;
+      const guardX = handFrontX + dirX * 6 * u;
+      const guardY = handFrontY + dirY * 6 * u;
+
+      const bladeLen = 138 * u;
+      const tipX = guardX + dirX * bladeLen;
+      const tipY = guardY + dirY * bladeLen;
+      const perpX = -dirY;
+      const perpY = dirX;
+      const curveOffset = 6.5 * u * facing;
+
+      const midBladeX = (guardX + tipX) * 0.5 + perpX * curveOffset;
+      const midBladeY = (guardY + tipY) * 0.5 + perpY * curveOffset;
+
+      // Chuôi kiếm
+      drawTaperedLimb(hiltBackX, hiltBackY, guardX, guardY, 3.2 * u, 3.2 * u, "#1e293b", accentColor, null);
+
+      // Chắn kiếm (Tsuba)
+      drawTaperedLimb(
+        guardX - perpX * 11 * u, guardY - perpY * 11 * u,
+        guardX + perpX * 11 * u, guardY + perpY * 11 * u,
+        2.6 * u, 2.6 * u, "#f8fafc", accentColor, glowColor
+      );
+
+      // Lưỡi kiếm phát sáng
+      ctx.save();
+      ctx.strokeStyle = accentColor;
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = 18 * u;
+      ctx.lineWidth = 5.4 * u;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(shX, shY + 4 * u);
+      ctx.moveTo(guardX, guardY);
+      ctx.quadraticCurveTo(midBladeX, midBladeY, tipX, tipY);
+      ctx.stroke();
+
+      // Lõi thép trắng sắc bén bên trong lưỡi kiếm
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.1 * u;
+      ctx.beginPath();
+      ctx.moveTo(guardX, guardY);
+      ctx.quadraticCurveTo(midBladeX, midBladeY, tipX, tipY);
+      ctx.stroke();
+      ctx.restore();
+
+      // 8. Tay trước đè lên chuôi kiếm để cầm nắm chân thực
+      const frontElbow = solveIK(frontShoulderX, frontShoulderY, handFrontX, handFrontY, upperArmLen, foreArmLen, -facing);
+      drawTaperedLimb(frontShoulderX, frontShoulderY, frontElbow.x, frontElbow.y, 5.8 * u, 4.4 * u, bodyFill, rimColor, glowColor);
+      drawTaperedLimb(frontElbow.x, frontElbow.y, handFrontX, handFrontY, 4.3 * u, 3.3 * u, bodyFill, rimColor, glowColor);
+
+      // 9. Đầu người que bầu dục tự nhiên + dải băng trán bay nhẹ
+      ctx.save();
+      ctx.translate(headX, headY);
+      ctx.rotate(headTilt * facing);
+      ctx.fillStyle = bodyFill;
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, headRx, headRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = rimColor;
+      ctx.stroke();
+
+      // Dải băng trán mảnh tạo điểm nhấn nghệ thuật
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 3.2 * u;
+      ctx.beginPath();
+      ctx.moveTo(-headRx * 0.92, -headRy * 0.25);
+      ctx.lineTo(headRx * 0.92, -headRy * 0.18);
+      ctx.stroke();
+      ctx.restore();
+
+      // Đuôi băng trán bay theo gió
+      ctx.save();
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 2.8 * u;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(headX - facing * headRx * 0.85, headY - headRy * 0.22);
       ctx.quadraticCurveTo(
-        shX - facing * 42 * u,
-        shY - (8 - scarfWave * 16) * u,
-        shX - facing * 84 * u,
-        shY + (14 + scarfWave * 18) * u
+        headX - facing * 34 * u, headY - (10 + Math.sin(capePhase * 1.3) * 8) * u,
+        headX - facing * 56 * u, headY + (4 + Math.cos(capePhase * 1.3) * 10) * u
       );
       ctx.stroke();
       ctx.restore();
 
-      // Hai chân (tư thế tấn đấu kiếm rộng và vững)
-      const fKneeX = hipX + facing * (28 + stride * 16) * u;
-      const fKneeY = hipY + 44 * u;
-      const fFootX = hipX + facing * (46 + stride * 24) * u;
-      const fFootY = hipY + 94 * u;
-
-      const bKneeX = hipX - facing * (26 + stride * 12) * u;
-      const bKneeY = hipY + 44 * u;
-      const bFootX = hipX - facing * (48 + stride * 18) * u;
-      const bFootY = hipY + 94 * u;
-
-      drawSegment(hipX, hipY, bKneeX, bKneeY, limbW, mainColor, glowColor);
-      drawSegment(bKneeX, bKneeY, bFootX, bFootY, limbW, mainColor, glowColor);
-
-      drawSegment(hipX, hipY, fKneeX, fKneeY, limbW, mainColor, glowColor);
-      drawSegment(fKneeX, fKneeY, fFootX, fFootY, limbW, mainColor, glowColor);
-
-      // Cột sống
-      drawSegment(hipX, hipY, shX, shY, limbW * 1.1, mainColor, glowColor);
-
-      // Tay sau giữ thăng bằng
-      const backElbowX = shX - facing * 26 * u + Math.cos(offArmAngle) * 14 * u;
-      const backElbowY = shY + 18 * u + Math.sin(offArmAngle) * 14 * u;
-      const backHandX = backElbowX - facing * 24 * u;
-      const backHandY = backElbowY - 12 * u;
-      drawSegment(shX, shY + 4 * u, backElbowX, backElbowY, limbW * 0.9, mainColor, glowColor);
-      drawSegment(backElbowX, backElbowY, backHandX, backHandY, limbW * 0.85, mainColor, glowColor);
-
-      // Tay cầm kiếm vươn tới trước
-      const armReach = 54 * u;
-      const handX = shX + Math.cos(swordAngle * 0.55) * armReach * facing;
-      const handY = shY + 6 * u + Math.sin(swordAngle * 0.55) * armReach;
-      const elbowX = (shX + handX) * 0.5 + facing * 6 * u;
-      const elbowY = (shY + handY) * 0.5 + 10 * u;
-
-      drawSegment(shX, shY + 4 * u, elbowX, elbowY, limbW * 0.95, mainColor, glowColor);
-      drawSegment(elbowX, elbowY, handX, handY, limbW * 0.9, mainColor, glowColor);
-
-      // Thanh kiếm dài sáng rực
-      const bladeLen = 132 * u;
-      const dirX = Math.cos(swordAngle) * facing;
-      const dirY = Math.sin(swordAngle);
-      const tipX = handX + dirX * bladeLen;
-      const tipY = handY + dirY * bladeLen;
-
-      // Chắn kiếm (guard)
-      const perpX = -dirY;
-      const perpY = dirX;
-      drawSegment(
-        handX - perpX * 12 * u, handY - perpY * 12 * u,
-        handX + perpX * 12 * u, handY + perpY * 12 * u,
-        4.5 * u, "#f8fafc", glowColor
-      );
-
-      // Lưỡi kiếm chính + lõi trắng
-      drawSegment(handX, handY, tipX, tipY, 5.2 * u, bladeColor, glowColor);
-      drawSegment(handX, handY, tipX, tipY, 2.2 * u, "#ffffff", "#ffffff");
-
-      // Đầu người que (vẽ sau cùng để nổi bật)
-      ctx.save();
-      ctx.fillStyle = mainColor;
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = 18 * u;
-      ctx.beginPath();
-      ctx.arc(headX, headY, headR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      return { tipX, tipY, handX, handY, footY: Math.max(fFootY, bFootY) };
+      return { tipX, tipY, guardX, guardY };
     }
 
     let prevNow = performance.now();
@@ -590,7 +756,7 @@
       const dur = isFinite(songAudio.duration) && songAudio.duration > 0 ? songAudio.duration : 50.8;
       audioTimeEl.textContent = `${formatTime(elapsed)} / ${formatTime(dur)}`;
 
-      codePos += dt * 38;
+      codePos += dt * 36;
       const maxScroll = Math.max(1, codeTrack.scrollHeight - 110);
       codeTrack.style.transform = `translateY(${-(codePos % maxScroll)}px)`;
 
@@ -598,119 +764,171 @@
       const ch = canvas.clientHeight;
       ctx.clearRect(0, 0, cw, ch);
 
-      // Tỷ lệ phóng to tự động theo khung phải để 2 đấu sĩ trông to và rõ nét
-      const scale = Math.min(cw / 470, ch / 330) * 1.12;
-      const centerX = cw * 0.5;
-      const groundY = ch * 0.80;
+      const u = Math.min(cw / 470, ch / 320) * 1.15;
 
-      // Vẽ vầng trăng mờ & mặt sàn phản chiếu ánh sáng
+      // Rung nhẹ màn hình khi 2 thanh kiếm va chạm mạnh
+      cameraShake = Math.max(0, cameraShake - dt * 28);
+      const shakeX = cameraShake > 0 ? (Math.random() - 0.5) * cameraShake * u : 0;
+      const shakeY = cameraShake > 0 ? (Math.random() - 0.5) * cameraShake * u : 0;
+
       ctx.save();
-      const moonR = 54 * scale;
-      const moonGrad = ctx.createRadialGradient(centerX, groundY - 175 * scale, 4, centerX, groundY - 175 * scale, moonR * 1.8);
-      moonGrad.addColorStop(0, "rgba(226, 232, 240, 0.22)");
-      moonGrad.addColorStop(1, "rgba(226, 232, 240, 0)");
+      ctx.translate(shakeX, shakeY);
+
+      const centerX = cw * 0.5;
+      const groundY = ch * 0.82;
+
+      // Ánh trăng nền & sương mờ tạo chiều sâu không gian
+      const moonGrad = ctx.createRadialGradient(
+        centerX, groundY - 175 * u, 6 * u,
+        centerX, groundY - 175 * u, 135 * u
+      );
+      moonGrad.addColorStop(0, "rgba(226, 232, 240, 0.20)");
+      moonGrad.addColorStop(0.55, "rgba(148, 163, 184, 0.06)");
+      moonGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
       ctx.fillStyle = moonGrad;
       ctx.beginPath();
-      ctx.arc(centerX, groundY - 175 * scale, moonR * 1.8, 0, Math.PI * 2);
+      ctx.arc(centerX, groundY - 175 * u, 135 * u, 0, Math.PI * 2);
       ctx.fill();
 
-      // Đường sàn đấu phát sáng
-      const floorGrad = ctx.createLinearGradient(centerX - 240 * scale, groundY, centerX + 240 * scale, groundY);
+      // Mặt sàn võ đường phản chiếu ánh sáng
+      const floorGrad = ctx.createLinearGradient(centerX - 250 * u, groundY, centerX + 250 * u, groundY);
       floorGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
-      floorGrad.addColorStop(0.25, "rgba(56, 189, 248, 0.65)");
-      floorGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.95)");
-      floorGrad.addColorStop(0.75, "rgba(244, 63, 94, 0.65)");
+      floorGrad.addColorStop(0.22, "rgba(56, 189, 248, 0.55)");
+      floorGrad.addColorStop(0.5, "rgba(248, 250, 252, 0.90)");
+      floorGrad.addColorStop(0.78, "rgba(244, 63, 94, 0.55)");
       floorGrad.addColorStop(1, "rgba(244, 63, 94, 0)");
       ctx.strokeStyle = floorGrad;
-      ctx.lineWidth = 2.5 * scale;
+      ctx.lineWidth = 2.2 * u;
       ctx.beginPath();
-      ctx.moveTo(centerX - 240 * scale, groundY);
-      ctx.lineTo(centerX + 240 * scale, groundY);
+      ctx.moveTo(centerX - 250 * u, groundY);
+      ctx.lineTo(centerX + 250 * u, groundY);
       ctx.stroke();
+
+      // Chu kỳ đấu kiếm 2 hiệp liên hoàn:
+      // Hiệp 0: Đấu sĩ trái chém bổ từ trên xuống, đấu sĩ phải đỡ gạt lên
+      // Hiệp 1: Đấu sĩ phải phản công chém ngang, đấu sĩ trái lùi chân thủ thế
+      const tempo = 1.38;
+      const rawPhase = elapsed * tempo;
+      const cycle = Math.floor(rawPhase);
+      const p = rawPhase % 1;
+      const bout = cycle % 2;
+
+      // Đường cong lao tới mượt (tăng tốc khi chém, hãm lực khi chạm kiếm)
+      const lunge = Math.sin(p * Math.PI);
+      const crouch = lunge * 11 * u;
+
+      const leftPelvisX = centerX - (128 - lunge * 46) * u;
+      const rightPelvisX = centerX + (128 - lunge * 46) * u;
+
+      // Khi lao tới, chân trước bước dài tạo thế tấn thấp tự nhiên
+      const leftFrontFoot = 38 + lunge * 20;
+      const leftBackFoot = 36 + lunge * 10;
+      const rightFrontFoot = 38 + lunge * 20;
+      const rightBackFoot = 36 + lunge * 10;
+
+      const leftPelvisY = groundY - 95 * u + crouch;
+      const rightPelvisY = groundY - 95 * u + crouch;
+
+      // Góc kiếm 2 bên phối hợp ăn ý theo từng hiệp
+      let leftSwordAngle, rightSwordAngle, leftLean, rightLean;
+      if (bout === 0) {
+        leftSwordAngle = -1.25 + Math.sin(p * Math.PI) * 1.15;
+        rightSwordAngle = -0.35 - Math.sin(p * Math.PI) * 0.55;
+        leftLean = 0.22 + lunge * 0.22;
+        rightLean = 0.14 + lunge * 0.10;
+      } else {
+        leftSwordAngle = -0.40 - Math.sin(p * Math.PI) * 0.50;
+        rightSwordAngle = -1.25 + Math.sin(p * Math.PI) * 1.15;
+        leftLean = 0.14 + lunge * 0.10;
+        rightLean = 0.22 + lunge * 0.22;
+      }
+
+      // Bóng đổ mềm dưới chân mỗi đấu sĩ
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(leftPelvisX, groundY + 2 * u, 52 * u, 6 * u, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(rightPelvisX, groundY + 2 * u, 52 * u, 6 * u, 0, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
 
-      // Nhịp đấu kiếm 4 pha: lao tới chém -> va chạm tóe lửa -> bật lùi -> phản công
-      const speed = 1.55;
-      const cycle = Math.floor(elapsed * speed);
-      const p = (elapsed * speed) % 1;
+      // Vệt chém kiếm mượt mà
+      drawSlashRibbon(trailLeft, "#e0f2fe", "#38bdf8");
+      drawSlashRibbon(trailRight, "#ffe4e6", "#f43f5e");
 
-      // Chuyển động lao tới & bật ra mượt mà
-      const dash = Math.sin(p * Math.PI);
-      const hop = Math.abs(Math.sin(p * Math.PI * 2)) * 10 * scale;
-
-      const leftHipX = centerX - (132 - dash * 54) * scale;
-      const rightHipX = centerX + (132 - dash * 54) * scale;
-      const hipY = groundY - 94 * scale - hop;
-
-      // Góc chém kiếm đối xứng đầy uy lực
-      const leftSwordAngle = -0.95 + Math.sin(p * Math.PI * 2 - 0.3) * 0.85;
-      const rightSwordAngle = -0.95 + Math.cos(p * Math.PI * 2 - 0.3) * 0.85;
-
-      drawSlashTrail(trailLeft, "#38bdf8");
-      drawSlashTrail(trailRight, "#fb7185");
-
-      const leftFighter = drawStickFighter({
-        hipX: leftHipX,
-        hipY,
+      const leftFighter = drawRealisticStickDuelist({
+        pelvisX: leftPelvisX,
+        pelvisY: leftPelvisY,
+        groundY,
         facing: 1,
-        scale,
-        torsoLean: 0.24 + dash * 0.16,
-        stride: dash,
+        u,
+        spineLean: leftLean,
+        torsoTwist: lunge * 0.6,
+        frontFootOffset: leftFrontFoot,
+        backFootOffset: leftBackFoot,
+        frontLift: 0,
+        backLift: lunge * 4,
         swordAngle: leftSwordAngle,
-        offArmAngle: elapsed * 4,
-        scarfWave: Math.sin(elapsed * 7),
-        mainColor: "#e0f2fe",
-        glowColor: "#38bdf8",
-        bladeColor: "#38bdf8"
+        twoHanded: bout === 0,
+        capePhase: elapsed * 6.5,
+        bodyFill: "#0f172a",
+        rimColor: "#bae6fd",
+        accentColor: "#38bdf8",
+        glowColor: "#0284c7"
       });
 
-      const rightFighter = drawStickFighter({
-        hipX: rightHipX,
-        hipY,
+      const rightFighter = drawRealisticStickDuelist({
+        pelvisX: rightPelvisX,
+        pelvisY: rightPelvisY,
+        groundY,
         facing: -1,
-        scale,
-        torsoLean: 0.24 + dash * 0.16,
-        stride: dash,
+        u,
+        spineLean: rightLean,
+        torsoTwist: lunge * 0.6,
+        frontFootOffset: rightFrontFoot,
+        backFootOffset: rightBackFoot,
+        frontLift: 0,
+        backLift: lunge * 4,
         swordAngle: rightSwordAngle,
-        offArmAngle: elapsed * 4 + 1.5,
-        scarfWave: Math.cos(elapsed * 7),
-        mainColor: "#ffe4e6",
-        glowColor: "#f43f5e",
-        bladeColor: "#fb7185"
+        twoHanded: bout === 1,
+        capePhase: elapsed * 6.5 + 1.4,
+        bodyFill: "#180c12",
+        rimColor: "#fecdd3",
+        accentColor: "#fb7185",
+        glowColor: "#e11d48"
       });
 
       trailLeft.push({ x: leftFighter.tipX, y: leftFighter.tipY });
       trailRight.push({ x: rightFighter.tipX, y: rightFighter.tipY });
-      if (trailLeft.length > 12) trailLeft.shift();
-      if (trailRight.length > 12) trailRight.shift();
+      if (trailLeft.length > 14) trailLeft.shift();
+      if (trailRight.length > 14) trailRight.shift();
 
-      // Kiểm tra khoảng cách 2 mũi kiếm hoặc đỉnh nhịp lao tới để tạo tia lửa va chạm
-      const tipDist = Math.hypot(
-        leftFighter.tipX - rightFighter.tipX,
-        leftFighter.tipY - rightFighter.tipY
-      );
-
-      if ((tipDist < 42 * scale || (p > 0.46 && p < 0.54)) && cycle !== lastClashCycle) {
+      // Khoảnh khắc 2 thanh kiếm giao nhau ở đỉnh nhịp lao tới -> tóe lửa & chớp sáng
+      if (p > 0.45 && p < 0.56 && cycle !== lastClashCycle) {
         lastClashCycle = cycle;
         clashCount++;
+        cameraShake = 4.5;
+
         const midX = (leftFighter.tipX + rightFighter.tipX) * 0.5;
         const midY = (leftFighter.tipY + rightFighter.tipY) * 0.5;
-        spawnSparks(midX, midY, scale, 30);
+        spawnSparks(midX, midY, u, 36);
 
-        // Chớp sáng khoảnh khắc 2 thanh kiếm chạm nhau
+        // Chớp sáng giao kiếm
         ctx.save();
-        const flashGrad = ctx.createRadialGradient(midX, midY, 2, midX, midY, 55 * scale);
-        flashGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-        flashGrad.addColorStop(0.4, "rgba(253, 224, 71, 0.55)");
+        const flashGrad = ctx.createRadialGradient(midX, midY, 1, midX, midY, 64 * u);
+        flashGrad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+        flashGrad.addColorStop(0.35, "rgba(253, 224, 71, 0.65)");
         flashGrad.addColorStop(1, "rgba(253, 224, 71, 0)");
         ctx.fillStyle = flashGrad;
         ctx.beginPath();
-        ctx.arc(midX, midY, 55 * scale, 0, Math.PI * 2);
+        ctx.arc(midX, midY, 64 * u, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // Cập nhật & vẽ tia lửa bắn ra khi đấu kiếm
+      // Tia lửa bắn ra theo trọng lực
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.life -= dt;
@@ -718,7 +936,7 @@
           sparks.splice(i, 1);
           continue;
         }
-        sp.vy += 420 * scale * dt;
+        sp.vy += 480 * u * dt;
         sp.x += sp.vx * dt;
         sp.y += sp.vy * dt;
 
@@ -726,20 +944,23 @@
         ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
         ctx.strokeStyle = sp.color;
         ctx.shadowColor = sp.color;
-        ctx.shadowBlur = 8 * scale;
-        ctx.lineWidth = 2.4 * scale;
+        ctx.shadowBlur = 10 * u;
+        ctx.lineWidth = sp.size;
+        ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(sp.x, sp.y);
-        ctx.lineTo(sp.x - sp.vx * 0.03, sp.y - sp.vy * 0.03);
+        ctx.lineTo(sp.x - sp.vx * 0.028, sp.y - sp.vy * 0.028);
         ctx.stroke();
         ctx.restore();
       }
 
+      ctx.restore();
+
       hudTR.textContent = `t ${elapsed.toFixed(2)}s`;
       hudTL.innerHTML =
         `<div>clash &nbsp;&nbsp;&nbsp;${String(clashCount).padStart(2, "0")}</div>` +
-        `<div>sparks &nbsp;&nbsp;${240 + sparks.length}</div>` +
-        `<div>combo &nbsp;&nbsp;&nbsp;x${12 + (clashCount % 24)}</div>`;
+và y        `<div>sparks &nbsp;&nbsp;${240 + sparks.length}</div>` +
+        `<div>stance &nbsp;&nbsp;kenjutsu</div>`;
 
       requestAnimationFrame(loop);
     }
@@ -747,4 +968,4 @@
     requestAnimationFrame(loop);
   </script>
 </body>
-</html>
+  </html>
