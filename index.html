@@ -99,8 +99,9 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: 18px 0;
-      gap: 4px;
+      padding: 36% 0;
+      gap: 5px;
+      scroll-behavior: smooth;
     }
 
     .lyrics-list::-webkit-scrollbar {
@@ -110,17 +111,17 @@
     .lyric-row {
       font-size: clamp(10px, 1.38vw, 14.5px);
       line-height: 1.48;
-      color: rgba(255, 255, 255, 0.36);
+      color: rgba(255, 255, 255, 0.34);
       padding: 3px 6px;
       border-radius: 4px;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
       cursor: pointer;
     }
 
     .lyric-row.active {
       color: #ffffff;
       font-weight: 700;
-      background: rgba(239, 68, 68, 0.24);
+      background: rgba(239, 68, 68, 0.26);
     }
 
     /* BÊN PHẢI: HÌNH MALENIA ASCII TO ĐẸP + CODE CUỘN */
@@ -225,7 +226,6 @@
   </style>
 </head>
 <body>
-  <!-- File nhạc đã được chèn sẵn tên tệp Dedanhchoem-dangrangto.mp3 -->
   <audio id="songAudio" src="Dedanhchoem-dangrangto.mp3" preload="auto" loop playsinline></audio>
 
   <div class="app">
@@ -233,7 +233,7 @@
     <aside class="left-lyrics">
       <div class="song-header">
         <div class="song-title">để dành cho em</div>
-        <div class="song-artist">Dangrangto • Cre code : Văn Luyện🌵🌵</div>
+        <div class="song-artist">Dangrangto</div>
         <div class="audio-controls">
           <button class="play-btn" id="playBtn">▶ Phát nhạc</button>
           <span class="audio-time" id="audioTime">00:00 / 00:50</span>
@@ -255,8 +255,8 @@
       </section>
 
       <div class="file-bar">
-        <span class="file-name">malaria.py</span>
-        <span class="fps-text">running ~ 30 fps</span>
+        <span class="file-name">Cre:vanluyen.py</span>
+        <span class="fps-text">running ~ 120 fps</span>
       </div>
 
       <section class="code-area">
@@ -267,40 +267,40 @@
 
   <script>
     // =========================================================================
-    // 1. LỜI BÀI HÁT CHUẨN KHỚP TỪNG GIÂY THEO FILE NHẠC Dedanhchoem-dangrangto.mp3
+    // 1. MỐC THỜI GIAN CHUẨN ĐƯỢC CANH TRỰC TIẾP TỪ AUDIO Dedanhchoem-dangrangto.mp3
     // =========================================================================
     const lyrics = [
-      { t: 0.0,  text: "Baby em đâu rồi," },
-      { t: 1.5,  text: "nhanh lên anh đang đợi." },
-      { t: 3.1,  text: "Anh solo với đời," },
-      { t: 4.5,  text: "biết bao nhiêu năm rời." },
-      { t: 6.1,  text: "Hôm nay anh đang ngầu," },
-      { t: 7.7,  text: "trông ăn chơi quá trời," },
-      { t: 9.3,  text: "trên con xe wave tầu." },
-      { t: 10.9, text: "Chỉ là mình chờ gặp cô bé" },
-      { t: 12.5, text: "nói câu xin chào," },
-      { t: 14.0, text: "khóa trái tim anh lại," },
-      { t: 15.6, text: "xinh gái với đa tài." },
-      { t: 17.3, text: "Nhõng nhẽo bên anh hoài" },
-      { t: 19.0, text: "còn anh có huy chương vàng" },
-      { t: 20.6, text: "bộ môn nhắn tin siêu sàm." },
-      { t: 22.3, text: "Ngồi viết tiếp lên trang dài" },
-      { t: 24.0, text: "để duyên số ta an bài" },
-      { t: 25.8, text: "vì bên em anh lạc trong tình yêu" },
-      { t: 27.6, text: "mà không phải chơi vơi." },
-      { t: 29.4, text: "Ông trời giấu, em đi đâu" },
-      { t: 31.2, text: "sao mà giờ này mới tới." },
-      { t: 33.1, text: "Vậy cớ sao em phải chần chừ mãi" },
-      { t: 35.0, text: "để dựa đầu vào vai" },
-      { t: 36.8, text: "của một chàng đẹp trai." },
-      { t: 38.6, text: "Mặc kệ sự sợ hãi" },
-      { t: 40.2, text: "everything will be alright baby." },
-      { t: 42.1, text: "Hoá ra em đây rồi." },
-      { t: 44.3, text: "Người chở che con tim" },
-      { t: 46.1, text: "chỉ sợ đánh mất." },
-      { t: 47.4, text: "Bước ra từ trong," },
-      { t: 48.8, text: "những giấc mơ rồi lại hằn vào trí nhớ." },
-      { t: 50.0, text: "Đến bao giờ." }
+      { t: 0.35,  text: "Baby em đâu rồi," },
+      { t: 1.50,  text: "nhanh lên anh đang đợi." },
+      { t: 2.65,  text: "Anh solo với đời," },
+      { t: 3.85,  text: "biết bao nhiêu năm rời." },
+      { t: 5.05,  text: "Hôm nay anh đang ngầu," },
+      { t: 6.25,  text: "trông ăn chơi quá trời," },
+      { t: 7.45,  text: "trên con xe wave tàu." },
+      { t: 8.65,  text: "Chỉ là mình chờ gặp cô bé" },
+      { t: 9.85,  text: "nói câu xin chào," },
+      { t: 11.00, text: "khóa trái tim anh lại," },
+      { t: 12.20, text: "xinh gái với đa tài." },
+      { t: 13.40, text: "Nhõng nhẽo bên anh hoài" },
+      { t: 14.60, text: "còn anh có huy chương vàng" },
+      { t: 15.80, text: "bộ môn nhắn tin siêu sàm." },
+      { t: 16.95, text: "Ngồi viết tiếp lên trang dài" },
+      { t: 18.10, text: "để duyên số ta an bài" },
+      { t: 19.25, text: "vì bên em anh lạc trong tình yêu" },
+      { t: 20.65, text: "mà không phải chơi vơi." },
+      { t: 21.85, text: "Ông trời giấu, em đi đâu" },
+      { t: 23.15, text: "sao mà giờ này mới tới." },
+      { t: 24.45, text: "Vậy cớ sao em phải chần chừ mãi" },
+      { t: 25.95, text: "để dựa đầu vào vai" },
+      { t: 27.15, text: "của một chàng đẹp trai." },
+      { t: 28.45, text: "Mặc kệ sự sợ hãi" },
+      { t: 29.75, text: "everything will be alright baby." },
+      { t: 31.85, text: "Hoá ra em đây rồi." },
+      { t: 34.45, text: "Người chở che con tim" },
+      { t: 36.85, text: "chỉ sợ đánh mất." },
+      { t: 38.65, text: "Bước ra từ trong," },
+      { t: 40.95, text: "những giấc mơ rồi lại hằn vào trí nhớ." },
+      { t: 44.35, text: "Đến bao giờ." }
     ];
 
     const songAudio = document.getElementById("songAudio");
@@ -329,7 +329,6 @@
       }
     });
 
-    // Tự động phát khi người dùng chạm/nhấp vào trang lần đầu
     document.addEventListener("pointerdown", () => {
       if (songAudio.paused) {
         songAudio.play().then(updatePlayButton).catch(() => {});
@@ -338,18 +337,25 @@
 
     songAudio.addEventListener("play", updatePlayButton);
     songAudio.addEventListener("pause", updatePlayButton);
+    songAudio.addEventListener("timeupdate", () => {
+      highlightLyric(songAudio.currentTime);
+    });
+    songAudio.addEventListener("seeked", () => {
+      highlightLyric(songAudio.currentTime, true);
+    });
 
     const rowEls = lyrics.map((item) => {
       const el = document.createElement("div");
       el.className = "lyric-row";
       el.textContent = item.text;
-      el.addEventListener("click", () => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
         elapsed = item.t;
         songAudio.currentTime = item.t;
         if (songAudio.paused) {
           songAudio.play().then(updatePlayButton).catch(() => {});
         }
-        highlightLyric(elapsed, true);
+        highlightLyric(item.t, true);
       });
       lyricsList.appendChild(el);
       return el;
@@ -370,8 +376,12 @@
         const active = rowEls[idx];
         if (active) {
           active.classList.add("active");
-          const top = active.offsetTop - lyricsList.clientHeight * 0.42;
-          lyricsList.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          const centerOffset =
+            active.offsetTop - lyricsList.clientHeight / 2 + active.clientHeight / 2;
+          lyricsList.scrollTo({
+            top: Math.max(0, centerOffset),
+            behavior: force ? "auto" : "smooth"
+          });
         }
       }
     }
@@ -690,6 +700,7 @@
       requestAnimationFrame(loop);
     }
 
+    highlightLyric(0, true);
     requestAnimationFrame(loop);
   </script>
 </body>
